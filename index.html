@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dino Juhair | HTML5 Playable Ads</title>
+<meta name="description" content="HTML5 playable ads built to AppLovin and Unity Ads MRAID specs. Two playable samples, a match-3 puzzle and a crowd runner, with recorded runs and build specs.">
+<meta property="og:title" content="Dino Juhair | HTML5 Playable Ads">
+<meta property="og:description" content="Two playable ad samples built to AppLovin and Unity Ads MRAID specs. Play them in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="video/tiny_legion_poster.jpg">
+<meta name="theme-color" content="#0f1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1420'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--ink:#0f1420;--soft:#566074;--line:#e2e5eb;--dark:#0f1420;--accent:#2f6bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.bar{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--dark);font-style:normal}
+.brand i::after{content:"";border-left:9px solid #ffd23f;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
+.bar nav{display:flex;gap:4px}
+.bar nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:8px 12px;border-radius:8px}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--ink);background:#e9ecf1}
+.hero{padding:72px 0 56px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5vw,56px);font-weight:800;max-width:17ch}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:60ch;margin:20px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--dark);color:#fff}
+.btn.primary:hover{background:#252d3f}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#c9ced8}
+.btn.ghost:hover{border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:48px;max-width:760px}
+.stats div{background:var(--card);padding:18px 20px}
+.stats b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.stats span{font-size:14px;color:var(--soft)}
+section{scroll-margin-top:70px}
+.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:28px}
+.section-head h2{font-size:clamp(26px,3vw,34px);font-weight:800}
+.section-head p{margin:0;color:var(--soft);max-width:52ch}
+#work{padding:24px 0 40px}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:28px}
+.meta{padding:36px 34px}
+.meta .kind{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.meta h3{font-size:30px;font-weight:800;margin:8px 0 16px;display:flex;align-items:center;gap:12px}
+.meta h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.meta p{margin:0 0 14px;color:#2c3445}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:24px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+dt{color:var(--soft)}
+dd{margin:0;font-weight:600;text-align:right}
+.stage{background:var(--stagebg);display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;padding:36px 24px;color:#fff}
+#gem-lagoon{--acc:#ffc61a;--stagebg:radial-gradient(120% 90% at 30% 0%,#0d6a8a 0%,#07415a 60%,#052f42 100%)}
+#tiny-legion{--acc:#ff6b5e;--stagebg:radial-gradient(120% 90% at 30% 0%,#2a6ae0 0%,#1747a8 60%,#10347c 100%)}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+figcaption{font-weight:600;font-size:14px;letter-spacing:.02em;opacity:.9}
+.phone{position:relative;width:clamp(230px,20vw,272px);aspect-ratio:390/844;border-radius:36px;background:#07090e;padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.35),inset 0 0 0 2px #262b36}
+.phone::before{content:"";position:absolute;top:15px;left:50%;width:22%;height:6px;margin-left:-11%;border-radius:4px;background:#1a1e27;z-index:2}
+.phone iframe,.phone video{display:block;width:100%;height:100%;border:0;border-radius:28px;background:#0b2a63;object-fit:cover}
+.phone.land{width:min(600px,100%);aspect-ratio:844/390}
+.phone.land::before{top:50%;left:15px;width:6px;height:22%;margin:0;transform:translateY(-50%)}
+.stage.wide{flex-direction:column;align-items:center}.stage.wide figure{width:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ctrl button{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:0 16px;border-radius:9px;border:0;background:#fff;color:#0f1420;cursor:pointer}
+.ctrl button.alt{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+button:focus-visible,.btn:focus-visible,.bar nav a:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hint{font-size:13px;opacity:.78;max-width:260px;text-align:center;margin:0;line-height:1.45}
+.vid{cursor:pointer}
+.vid .len{position:absolute;right:18px;bottom:18px;z-index:2;font:600 12px Inter,sans-serif;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:6px}
+.band{padding:64px 0;border-top:1px solid var(--line)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;list-style:none;padding:0;margin:0}
+.specs li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.specs b{display:block;font-weight:700;margin-bottom:4px}
+.specs span{color:var(--soft);font-size:15px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.check h3{font-size:17px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ok{background:#1fa463}.pend{background:#c9ced8}
+.check ul{margin:0;padding-left:18px;color:#2c3445;font-size:15px}
+.check li+li{margin-top:6px}
+.contact{background:var(--dark);color:#fff;border-radius:20px;padding:44px 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(26px,3vw,34px);font-weight:800}
+.contact p{color:#b7bfcf;margin:12px 0 0;max-width:52ch}
+.links{display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px}
+.links a:hover{background:rgba(255,255,255,.12)}
+.links small{display:block;color:#9aa3b5;font-size:13px}
+.links strong{font-weight:600;word-break:break-all}
+.links em{font-style:normal;opacity:.7}
+footer{padding:28px 0 44px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media(max-width:960px){.project{grid-template-columns:minmax(0,1fr)}.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.bar nav a{padding:8px 8px;font-size:14px}.bar nav a.hide-s{display:none}.hero{padding:48px 0 40px}.stats{grid-template-columns:minmax(0,1fr)}.meta{padding:28px 22px}.phone{width:min(270px,76vw)}.contact{padding:32px 22px}.stage{padding:28px 10px}dd{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>Dino Juhair</a>
+  <nav><a href="#work">Work</a><a href="#specs" class="hide-s">Specs</a><a href="#testing" class="hide-s">Testing</a><a href="#contact">Contact</a></nav>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+  <span class="eyebrow">HTML5 playable ads</span>
+  <h1>Playable ads built to network spec</h1>
+  <p>I build HTML5 playable ads for casual and hybrid-casual games, from the first-tap tutorial to the end card. Each one ships as a single self-contained HTML file for AppLovin and Unity Ads. Both samples below run right here in the browser.</p>
+  <div class="cta"><a class="btn primary" href="#work">Play the samples</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  <div class="stats">
+    <div><b>2 samples</b><span>Match-3 and crowd runner</span></div>
+    <div><b>Under 350 KB</b><span>Per file, limit is 5 MB</span></div>
+    <div><b>MRAID 2.0 / 3.0</b><span>AppLovin and Unity Ads</span></div>
+  </div>
+</div></header>
+
+<section id="work"><div class="wrap">
+  <div class="section-head"><h2>Work samples</h2><p>Play each ad in the phone frame, switch it to landscape, or watch a recorded run beside it.</p></div>
+  <div id="games"></div>
+</div></section>
+
+<section class="band" id="specs"><div class="wrap">
+  <div class="section-head"><h2>Built to the network specs</h2><p>Both builds follow the published playable requirements of AppLovin (MRAID 2.0) and Unity Ads (MRAID 3.0).</p></div>
+  <ul class="specs" id="speclist"></ul>
+</div></section>
+
+<section class="band" id="testing"><div class="wrap">
+  <div class="section-head"><h2>How they were tested</h2><p>What has been checked so far, and what is still open.</p></div>
+  <div class="checks">
+    <div class="check"><h3><span class="dot ok"></span>Headless Chromium with a mock MRAID</h3><ul>
+      <li>Portrait 390×844 and landscape 844×390.</li>
+      <li>No script errors and no network requests in either game.</li>
+      <li>Starts after ready, pauses when not viewable, store opens only from the install button.</li>
+    </ul></div>
+    <div class="check"><h3><span class="dot ok"></span>AppLovin Playable Preview tool</h3><ul>
+      <li>Both files load and play in portrait and in landscape after Rotate.</li>
+      <li>Tiny Legion plays through to its end card, which also lays out correctly in landscape.</li>
+    </ul></div>
+    <div class="check"><h3><span class="dot pend"></span>Not yet checked</h3><ul>
+      <li>Real devices and a Unity Ads test ad unit.</li>
+      <li>The install button inside AppLovin's preview tool.</li>
+      <li>Store links in these samples are placeholders.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="contact">
+    <div>
+      <h2>Need playables for your game?</h2>
+      <p>I can build a playable from your game's art and core loop, sized and tested for the networks you run on. Send a short brief and I'll reply with questions and a plan.</p>
+    </div>
+    <div class="links">
+      <a href="mailto:dinojuhair21@gmail.com"><span><small>Email</small><strong>dinojuhair21@gmail.com</strong></span><em aria-hidden="true">→</em></a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Dino Juhair</span>
+  <span>Gem Lagoon and Tiny Legion are original sample games made for this portfolio. Font in both ads: Lilita One, SIL Open Font License 1.1.</span>
+</div></footer>
+
+<script>
+{
+const games=[
+  {id:'gem-lagoon',file:'gem_lagoon',name:'Gem Lagoon',genre:'Match-3 puzzle',size:'332 KB',len:'0:24',
+   about:'A tutorial hand teaches a 5-match, then the color bomb and the bomb blast. The goal is 20 rubies in 8 moves, and a win or lose end card closes with the install button.',
+   art:'Five faceted gems, striped variants, a color bomb and an underwater reef, all 3D-rendered in Blender.'},
+  {id:'tiny-legion',file:'tiny_legion',name:'Tiny Legion',genre:'Hybrid-casual crowd runner',size:'275 KB',len:'0:15',
+   about:'Swipe to steer the crowd through + × − ÷ gates, fight the red squads, then throw the whole army at the boss. An end card with the install button follows.',
+   art:'Blue and red runners with 8 run frames each, a crowned boss, glowing gates and a sky panorama, all 3D-rendered in Blender.'}
+];
+const specs=[
+  ['One file','A single HTML file with code, art, font and sound inline, far under the 5 MB limit.'],
+  ['No network','Zero requests at runtime.'],
+  ['MRAID lifecycle','Starts only after ready. Pauses game and sound when the ad is not viewable.'],
+  ['Store opens on the CTA only','The first tap never opens the store. The install button calls mraid.open(), to Google Play on Android and the App Store elsewhere.'],
+  ['Sound','Muted until the first touch, then synthesized in Web Audio.'],
+  ['Portrait and landscape','One responsive build that relayouts on resize, with key UI kept clear of the top and bottom bands.'],
+  ['Clean for review','No custom close button, no expand or resize, no own attribution events.'],
+  ['Older devices','ES2017 JavaScript and PNG or JPEG art, safe for iOS 13.']
+];
+document.getElementById('speclist').innerHTML=specs.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
+document.getElementById('games').innerHTML=games.map(g=>`
+<article class="project" id="${g.id}">
+  <div class="meta">
+    <span class="kind">${g.genre}</span>
+    <h3>${g.name}</h3>
+    <p>${g.about}</p>
+    <p>${g.art}</p>
+    <dl>
+      <dt>Ad file size</dt><dd>${g.size}</dd>
+      <dt>Format</dt><dd>One HTML file, MRAID</dd>
+      <dt>Networks</dt><dd>AppLovin, Unity Ads</dd>
+      <dt>Orientation</dt><dd>Portrait and landscape</dd>
+    </dl>
+  </div>
+  <div class="stage" id="st-${g.file}">
+    <figure>
+      <figcaption>Play it</figcaption>
+      <div class="phone" id="ph-${g.file}"><iframe id="fr-${g.file}" src="play/${g.file}.html" title="${g.name} playable ad" allow="autoplay" loading="lazy"></iframe></div>
+      <div class="ctrl"><button type="button" data-restart="${g.file}">Restart</button><button type="button" class="alt" data-rotate="${g.file}">Landscape</button></div>
+      <p class="hint">Touch or mouse. In a live ad the install button opens the store. Here it shows a note.</p>
+    </figure>
+    <figure>
+      <figcaption>Recorded run</figcaption>
+      <div class="phone vid"><video id="vd-${g.file}" src="video/${g.file}_portrait.mp4" poster="video/${g.file}_poster.jpg" muted loop playsinline preload="none" aria-label="${g.name} recorded demo run"></video><span class="len">${g.len}</span></div>
+      <p class="hint">Silent screen capture. The white circle marks the finger and is not part of the ad.</p>
+    </figure>
+  </div>
+</article>`).join('');
+
+const send=(f,on)=>{try{f.contentWindow.postMessage({pa:'view',on},'*')}catch(e){}};
+const io=new IntersectionObserver(es=>{for(const e of es){
+  const el=e.target,on=e.intersectionRatio>=0.4;
+  if(el.tagName==='IFRAME'){el.dataset.on=on?'1':'0';send(el,on)}
+  else if(on){el.play().catch(()=>{})}else el.pause();
+}},{threshold:[0,0.4,0.8]});
+for(const g of games){
+  const f=document.getElementById('fr-'+g.file),v=document.getElementById('vd-'+g.file);
+  io.observe(f);io.observe(v);
+  f.addEventListener('load',()=>setTimeout(()=>send(f,f.dataset.on!=='0'),400));
+  v.parentElement.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
+}
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-restart]'),o=e.target.closest('[data-rotate]');
+  if(r){const f=document.getElementById('fr-'+r.dataset.restart);f.src='play/'+r.dataset.restart+'.html'}
+  if(o){const k=o.dataset.rotate,p=document.getElementById('ph-'+k),st=document.getElementById('st-'+k);
+    const land=p.classList.toggle('land');st.classList.toggle('wide',land);o.textContent=land?'Portrait':'Landscape'}
+});
+}
+</script>
+</body>
+</html>

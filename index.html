@@ -92,8 +92,8 @@ button:focus-visible,.btn:focus-visible,.bar nav a:focus-visible,a:focus-visible
 .contact h2{font-size:clamp(26px,3vw,34px);font-weight:800}
 .contact p{color:#b7bfcf;margin:12px 0 0;max-width:52ch}
 .links{display:grid;gap:12px}
-.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px}
-.links a:hover{background:rgba(255,255,255,.12)}
+.links a,.links button{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px}
+.links a:hover,.links button:hover{background:rgba(255,255,255,.12)}
 .links small{display:block;color:#9aa3b5;font-size:13px}
 .links strong{font-weight:600;word-break:break-all}
 .links em{font-style:normal;opacity:.7}
@@ -143,11 +143,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="check"><h3><span class="dot ok"></span>AppLovin Playable Preview tool</h3><ul>
       <li>Both files load and play in portrait and in landscape after Rotate.</li>
       <li>Tiny Legion plays through to its end card, which also lays out correctly in landscape.</li>
+      <li>The install button in both files fires the store open call.</li>
     </ul></div>
     <div class="check"><h3><span class="dot pend"></span>Not yet checked</h3><ul>
       <li>Real devices and a Unity Ads test ad unit.</li>
-      <li>The install button inside AppLovin's preview tool.</li>
-      <li>Store links in these samples are placeholders.</li>
+      <li>Store links in these samples are placeholders, swapped for the real ones per client.</li>
     </ul></div>
   </div>
 </div></section>
@@ -160,6 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     </div>
     <div class="links">
       <a href="mailto:dinojuhair21@gmail.com"><span><small>Email</small><strong>dinojuhair21@gmail.com</strong></span><em aria-hidden="true">→</em></a>
+      <button type="button" id="copyEmail"><span><small>Mail app not opening?</small><strong>Copy email address</strong></span><em aria-hidden="true">⧉</em></button>
     </div>
   </div>
 </div></section>
@@ -238,6 +239,8 @@ document.addEventListener('click',e=>{
     const land=p.classList.toggle('land');st.classList.toggle('wide',land);o.textContent=land?'Portrait':'Landscape'}
 });
 }
+
+{const b=document.getElementById('copyEmail');if(b){b.addEventListener('click',()=>{const a='dinojuhair21@gmail.com',t=b.querySelector('strong');const done=()=>{t.textContent='Copied: '+a;setTimeout(()=>t.textContent='Copy email address',2500)};if(navigator.clipboard){navigator.clipboard.writeText(a).then(done,()=>{prompt('Email address:',a)})}else{prompt('Email address:',a)}})}}
 </script>
 </body>
 </html>

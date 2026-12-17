@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branded mini games for online stores | Dino Juhair</title>
+<meta name="description" content="Three live demos of branded marketing mini games: a spin wheel, a scratch card and a product quiz. Each one runs as a single HTML file with email capture and tracking events.">
+<meta property="og:title" content="Branded mini games for online stores">
+<meta property="og:description" content="Try a spin wheel, a scratch card and a product quiz, then put your own logo and colors on them.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dinojuhair.github.io/minigames/img/og.jpg">
+<meta name="theme-color" content="#0f1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1420'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#0f1420;--soft:#566074;--line:#e2e5eb;--dark:#0f1420;--accent:#2f6bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.bar{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--dark);font-style:normal}
+.brand i::after{content:"";border-left:9px solid #ffd23f;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
+.bar nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:8px 12px;border-radius:8px}
+.bar nav a:hover{color:var(--ink);background:#e9ecf1}
+.hero{padding:64px 0 40px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;max-width:18ch}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:62ch;margin:18px 0 0}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:56px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.game:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,20,32,.12)}
+.game img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#e9ecf1}
+.game div{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.game small{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.game h3{font-size:21px;font-weight:800}
+.game p{margin:0;color:#2c3445;font-size:15px;flex:1}
+.game b{margin-top:12px;font-weight:700;font-size:15px;color:var(--accent)}
+.band{padding:56px 0;border-top:1px solid var(--line)}
+.band h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:24px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;list-style:none;padding:0;margin:0}
+.feat li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.feat b{display:block;font-weight:700;margin-bottom:4px}
+.feat span{color:var(--soft);font-size:15px}
+.note{color:var(--soft);font-size:14px;max-width:70ch;margin-top:22px}
+footer{padding:28px 0 44px;color:var(--soft);font-size:14px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:900px){.games{grid-template-columns:minmax(0,1fr)}.game img{aspect-ratio:16/9}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="brand" href="../"><i aria-hidden="true"></i>Dino Juhair</a>
+  <nav><a href="../">Playable ads</a></nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Marketing mini games</span>
+  <h1>Mini games that look like part of your store</h1>
+  <p>A spin wheel, a scratch card and a product quiz, each built around a made-up shop so you can see the whole flow: the popup, the game, the email step and the reward code. Open one, play it, then press <strong>Try your brand</strong> to put your own logo, colors and prizes on it.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="games">
+    <a class="game" href="spin-wheel/"><img src="img/spin.webp" alt="Spin wheel popup for a coffee shop" width="960" height="600" loading="lazy"><div><small>Spin to win · Nordlume Coffee</small><h3>Spin wheel</h3><p>Weighted prizes, a code with a countdown, and a wheel that ticks as it slows down.</p><b>Play the demo →</b></div></a>
+    <a class="game" href="scratch-card/"><img src="img/scratch.webp" alt="Scratch card popup for a skincare shop" width="960" height="600" loading="lazy"><div><small>Scratch &amp; reveal · Mirabay Skin</small><h3>Scratch card</h3><p>A foil you scratch with a finger or the mouse, with the prize and product underneath.</p><b>Play the demo →</b></div></a>
+    <a class="game" href="scent-quiz/"><img src="img/quiz.webp" alt="Product quiz for a candle shop" width="960" height="600" loading="lazy"><div><small>Product finder · Hollowpine Candle Co.</small><h3>Product quiz</h3><p>Four quick questions that end on the product that fits, with the reasons why.</p><b>Play the demo →</b></div></a>
+  </div>
+</main>
+
+<section class="band"><div class="wrap">
+  <h2>What every game includes</h2>
+  <ul class="feat">
+    <li><b>Your brand, not a template</b><span>Your logo, fonts, colors and product photos, so it reads as part of your site.</span></li>
+    <li><b>Email step with consent</b><span>An optional marketing checkbox that starts unticked, before the reward is shown.</span></li>
+    <li><b>Prizes you control</b><span>Your own prize list and odds, and your own discount codes.</span></li>
+    <li><b>Tracking events</b><span>View, lead, play and win events sent to the data layer for GA4 or Meta.</span></li>
+    <li><b>Phone first</b><span>Opens as a bottom sheet on phones and as a centered popup on desktop.</span></li>
+    <li><b>One HTML file</b><span>No libraries and no calls to outside servers. Fonts and images are inside the file.</span></li>
+  </ul>
+  <p class="note">The three shops on this page are made up for the demos. Product photos were rendered in Blender. Nothing you type into a demo is sent anywhere.</p>
+</div></section>
+
+<footer><div class="wrap">© 2026 Dino Juhair</div></footer>
+</body>
+</html>

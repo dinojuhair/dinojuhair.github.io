@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lear's Macaw, a colour-by-number playable</title>
+<meta name="description" content="A colour-by-number playable ad on Edward Lear's 1832 macaw. Play it in the browser.">
+<meta property="og:title" content="Lear's Macaw, a colour-by-number playable">
+<meta property="og:description" content="An 1832 print, waiting for its colour. Play it in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dinojuhair.github.io/lears-macaw/">
+<meta property="og:image" content="https://dinojuhair.github.io/lears-macaw/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ece8e2">
+<style>
+@font-face{font-family:EBG;src:url(fonts/ebgaramond_regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:EBG;font-style:italic;src:url(fonts/ebgaramond_italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:LO;src:url(fonts/josefin_semibold_sub.ttf) format("truetype");font-display:swap}
+:root{--paper:#ece8e2;--ink:#2b201d;--soft:#7a6d66;--line:#d8d1c7}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:18px/1.55 EBG,Georgia,serif;-webkit-font-smoothing:antialiased;font-kerning:normal}
+main{min-height:100vh;display:grid;grid-template-columns:minmax(0,380px) auto;gap:64px;align-items:center;justify-content:center;padding:40px 32px}
+h1{font:italic 400 58px/1.05 EBG,Georgia,serif;margin:0 0 18px;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:34ch}
+.small{font-size:15px;font-style:italic;color:var(--soft);margin-top:22px}
+.what{font-size:16px;font-style:italic;color:var(--soft);margin:10px 0 0;min-height:2.6em}
+a{color:inherit}
+.label{font:600 13px/1 LO,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:26px 0 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{font:600 15px LO,system-ui,sans-serif;min-height:42px;padding:0 18px;border-radius:21px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mail{font:600 16px LO,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid var(--ink)}
+.phone{width:min(390px,calc((100vh - 80px) * 390 / 844));aspect-ratio:390/844;border-radius:38px;background:#1b1716;padding:10px;box-shadow:0 30px 60px rgba(60,45,30,.28)}
+.phone iframe{display:block;width:100%;height:100%;border:0;border-radius:29px;background:#fff}
+@media(max-width:760px){
+ main{display:flex;flex-direction:column;padding:0;gap:0}
+ .stage{order:-1;width:100%}
+ .stage{height:100vh;height:100dvh}
+ .phone{width:100%;height:100%;aspect-ratio:auto;border-radius:0;padding:0;box-shadow:none;background:#fff}
+ .phone iframe{border-radius:0}
+ .text{padding:28px 22px 40px}
+ h1{font-size:44px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Lear's Macaw</h1>
+    <p>A colour-by-number playable on Edward Lear's 1832 print. Every tap is real play: pick a number, fill its colour.</p>
+    <div class="label">Three openings to test</div>
+    <div class="seg" role="group" aria-label="Opening">
+      <button type="button" data-flow="wash" aria-pressed="true">Wash</button>
+      <button type="button" data-flow="tap" aria-pressed="false">Tap</button>
+      <button type="button" data-flow="show" aria-pressed="false">Show</button>
+    </div>
+    <p class="what" id="what" aria-live="polite">The red floods in by itself, then it's your turn.</p>
+    <p style="margin-top:22px">One HTML file, 3.19 MB. Exports for Unity, AppLovin, ironSource, Google and Mintegral, plus a 1.75 MB Meta version that ends on the still plate.</p>
+    <p>Send me one of your pictures and I'll make yours. <a class="mail" href="mailto:dinojuhair21@gmail.com">dinojuhair21@gmail.com</a></p>
+    <p class="small">Tested in desktop browsers at phone sizes.<br>Concept demo. Macaw by Edward Lear, 1832, public domain.<br>The bird's movement at the end was made with an AI video tool from the same print.</p>
+  </div>
+  <div class="stage"><div class="phone"><iframe id="ad" src="play/wash.html" title="Lear's Macaw playable ad" allow="autoplay"></iframe></div></div>
+</main>
+<script>
+var fr=document.getElementById('ad'),what=document.getElementById('what');
+var WHAT={wash:"The red floods in by itself, then it's your turn.",tap:'The print starts white, and your first tap floods the red.',show:'The red fills fast from its number, then a hand shows the next one.'};
+document.querySelectorAll('[data-flow]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-flow]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  fr.src='play/'+b.dataset.flow+'.html'; what.textContent=WHAT[b.dataset.flow];
+  if(window.innerWidth<=760)window.scrollTo({top:0,behavior:'smooth'});
+})});
+/* the ad pauses when it is scrolled out of view, as it would in a live placement */
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){try{fr.contentWindow.postMessage({pa:'view',on:e.intersectionRatio>=0.4},'*')}catch(x){}})},{threshold:[0,0.4,0.8]}).observe(fr);
+</script>
+</body>
+</html>
